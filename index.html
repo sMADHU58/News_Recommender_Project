@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MineFlow AI - Web Usage Mining</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">MineFlow <span>AI</span></div>
+        <div style="color: #94a3b8; font-size: 0.95rem; font-weight: 500; text-align: right;">
+            Transforming user behavior into intelligent insights to deliver personalized news experiences.
+        </div>
+    </header>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Web Usage Mining with Association Rules</h1>
+            <p>Personalized Content Recommendations on News Portals. Analyze clickstreams, discover hidden patterns, and optimize reader engagement in seconds.</p>
+            <div class="cta-group">
+                <a href="#simulator" class="btn btn-large">Start Mining Data</a>
+                <span class="trial-text">Try it free for 14 days!</span>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="glass-panel main-panel">
+                <div class="panel-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="title">Live Rule Generation (Apriori)</span>
+                </div>
+                <div class="panel-body">
+                    <table id="rules-table">
+                        <thead>
+                            <tr>
+                                <th>Antecedent (Viewed)</th>
+                                <th>Consequent (Recommended)</th>
+                                <th>Confidence</th>
+                                <th>Lift</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rules-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="glass-panel float-panel">
+                <div class="metric">
+                    <h4>Engagement Lift</h4>
+                    <h2 class="text-blue">+42.8%</h2>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="simulator" class="simulator">
+        <div class="sim-header">
+            <h2>Live Recommendation Engine</h2>
+            <p>Click on an article category below to simulate a user reading it. Watch the AI recommend the next article in real-time based on your mined rules.</p>
+        </div>
+
+        <div class="sim-container">
+            <div class="article-choices">
+                <h3>What are you reading?</h3>
+                <button class="article-btn" data-article="Tech Industry News">Tech Industry News</button>
+                <button class="article-btn" data-article="Movie Reviews">Movie Reviews</button>
+                <button class="article-btn" data-article="Sports Highlights">Sports Highlights</button>
+                <button class="article-btn" data-article="Local Politics">Local Politics</button>
+            </div>
+
+            <div class="recommendation-result" id="rec-result" style="display: none;">
+                <span class="ai-badge">AI Recommendation</span>
+                <h3>Up Next For You:</h3>
+                <h2 id="rec-title" style="color: #60a5fa; margin: 10px 0;">...</h2>
+                <p id="rec-confidence" style="color: #4ade80;">Confidence: ...</p>
+            </div>
+        </div>
+    </section>
+    <section class="analytics-section">
+        <div class="sim-header">
+            <h2>Live Rule Analytics</h2>
+            <p>Visualizing the confidence levels of our top mined association rules.</p>
+        </div>
+        <div class="chart-container">
+            <canvas id="ruleChart"></canvas>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
